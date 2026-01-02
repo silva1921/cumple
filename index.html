@@ -1,0 +1,436 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>Feliz Cumpleaños Mi Amor ❤️</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Georgia', serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 50%, #f093fb 100%);
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            overflow-x: hidden;
+            position: relative;
+            padding: 10px;
+        }
+
+        .container {
+            max-width: 600px;
+            width: 100%;
+            padding: 15px;
+            text-align: center;
+            position: relative;
+            z-index: 10;
+        }
+
+        .card {
+            background: rgba(255, 255, 255, 0.95);
+            border-radius: 20px;
+            padding: 30px 20px;
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+            animation: fadeInUp 1s ease-out;
+        }
+
+        h1 {
+            font-size: clamp(1.5em, 5vw, 2.5em);
+            color: #d946ef;
+            margin-bottom: 15px;
+            animation: bounce 1.5s ease-in-out 0.5s;
+            line-height: 1.2;
+        }
+
+        .heart {
+            font-size: clamp(2em, 6vw, 3em);
+            color: #ec4899;
+            display: inline-block;
+            animation: heartbeat 1.5s ease-in-out infinite;
+        }
+
+        .message {
+            font-size: clamp(1em, 3.5vw, 1.2em);
+            color: #4a5568;
+            line-height: 1.8;
+            margin: 20px 0;
+            animation: fadeIn 2s ease-in 1s both;
+        }
+
+        .special-text {
+            color: #d946ef;
+            font-weight: bold;
+            font-size: 1.1em;
+        }
+
+        .gift-box {
+            font-size: clamp(2.5em, 8vw, 4em);
+            margin: 15px 5px;
+            display: inline-block;
+            animation: shake 2s ease-in-out infinite;
+        }
+
+        .sparkle {
+            position: absolute;
+            width: 8px;
+            height: 8px;
+            background: #fbbf24;
+            border-radius: 50%;
+            animation: sparkleAnimation 3s ease-in-out infinite;
+            box-shadow: 0 0 15px #fbbf24;
+        }
+
+        .floating-heart {
+            position: absolute;
+            font-size: clamp(1.5em, 4vw, 2em);
+            color: #ec4899;
+            opacity: 0;
+            animation: floatUp 6s ease-in infinite;
+        }
+
+        .floating-flower {
+            position: absolute;
+            font-size: clamp(2em, 5vw, 2.5em);
+            opacity: 0;
+            animation: floatUpRotate 8s ease-in infinite;
+        }
+
+        .music-note {
+            position: absolute;
+            font-size: clamp(1.2em, 3.5vw, 1.5em);
+            opacity: 0;
+            animation: floatUpRotate 5s ease-in infinite;
+        }
+
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @keyframes heartbeat {
+            0%, 100% { transform: scale(1); }
+            10%, 30% { transform: scale(1.2); }
+            20% { transform: scale(1.1); }
+        }
+
+        @keyframes bounce {
+            0%, 20%, 50%, 80%, 100% { transform: translateY(0); }
+            40% { transform: translateY(-20px); }
+            60% { transform: translateY(-10px); }
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+
+        @keyframes shake {
+            0%, 100% { transform: rotate(0deg); }
+            10%, 30%, 50%, 70%, 90% { transform: rotate(-5deg); }
+            20%, 40%, 60%, 80% { transform: rotate(5deg); }
+        }
+
+        @keyframes sparkleAnimation {
+            0%, 100% { 
+                transform: scale(0) rotate(0deg);
+                opacity: 0;
+            }
+            50% { 
+                transform: scale(1) rotate(180deg);
+                opacity: 1;
+            }
+        }
+
+        @keyframes floatUp {
+            0% {
+                bottom: -50px;
+                opacity: 0;
+                transform: translateX(0) rotate(0deg);
+            }
+            10% {
+                opacity: 1;
+            }
+            90% {
+                opacity: 1;
+            }
+            100% {
+                bottom: 100vh;
+                opacity: 0;
+                transform: translateX(100px) rotate(360deg);
+            }
+        }
+
+        @keyframes floatUpRotate {
+            0% {
+                bottom: -50px;
+                opacity: 0;
+                transform: translateX(0) rotate(0deg) scale(0.5);
+            }
+            15% {
+                opacity: 1;
+            }
+            85% {
+                opacity: 1;
+            }
+            100% {
+                bottom: 110vh;
+                opacity: 0;
+                transform: translateX(-80px) rotate(720deg) scale(1);
+            }
+        }
+
+        .signature {
+            font-size: clamp(1em, 3.5vw, 1.3em);
+            color: #7c3aed;
+            margin-top: 20px;
+            font-style: italic;
+            animation: fadeIn 2.5s ease-in 1.5s both;
+        }
+
+        .balloons {
+            font-size: clamp(2em, 6vw, 2.5em);
+            margin: 15px 0;
+            animation: bounce 2s ease-in-out infinite;
+        }
+
+        .music-controls {
+            position: fixed;
+            bottom: 15px;
+            right: 15px;
+            z-index: 1000;
+            background: rgba(255, 255, 255, 0.9);
+            padding: 12px;
+            border-radius: 50px;
+            box-shadow: 0 5px 20px rgba(0, 0, 0, 0.3);
+            cursor: pointer;
+            font-size: clamp(1.2em, 4vw, 1.5em);
+            transition: transform 0.3s;
+            touch-action: manipulation;
+        }
+
+        .music-controls:active {
+            transform: scale(0.95);
+        }
+
+        .music-controls.playing {
+            animation: pulse 1s ease-in-out infinite;
+        }
+
+        @keyframes pulse {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.05); }
+        }
+
+        #startOverlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(103, 126, 234, 0.95);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            z-index: 9999;
+            cursor: pointer;
+            touch-action: manipulation;
+        }
+
+        #startOverlay .overlay-content {
+            text-align: center;
+            color: white;
+            padding: 30px 20px;
+            max-width: 90%;
+        }
+
+        #startOverlay .overlay-heart {
+            font-size: clamp(3em, 12vw, 5em);
+            margin-bottom: 20px;
+            animation: heartbeat 1.5s ease-in-out infinite;
+        }
+
+        #startOverlay h2 {
+            font-size: clamp(1.5em, 5vw, 2.5em);
+            margin-bottom: 20px;
+            font-family: Georgia, serif;
+            line-height: 1.3;
+        }
+
+        #startOverlay .overlay-gift {
+            font-size: clamp(2.5em, 10vw, 4em);
+            animation: shake 2s ease-in-out infinite;
+        }
+
+        /* Media queries adicionales para móviles pequeños */
+        @media (max-width: 480px) {
+            body {
+                padding: 5px;
+            }
+
+            .card {
+                padding: 25px 15px;
+                border-radius: 15px;
+            }
+
+            .message {
+                margin: 15px 0;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="card">
+            <h1>¡Feliz Cumpleaños, Mi Amor!</h1>
+            
+            <div class="gift-box">🎁</div>
+            <div class="gift-box">❤️</div>
+            
+            <div class="message">
+                Hoy es un día muy especial porque es el día en que nació la persona más <span class="special-text">hermosa, dulce y maravillosa</span> del mundo entero.
+                <br><br>
+                Mi princesa consentida, quiero que sepas que cada día a tu lado es un regalo. Tu sonrisa ilumina mi vida y tu amor me hace la persona más feliz del del mundo mundial 😍.
+                <br><br>
+                Que este nuevo año de vida esté lleno de <span class="special-text">alegría, paz, amor, risas y todos tus sueños cumplidos</span>. Prometo seguir consintíendote, mimándote, dandote muchos besitos y abrazos cada día más.
+                <br><br>
+                Eres mi razón de sonreír, mi paz y mi felicidad. 
+            </div>
+            
+            <div class="balloons">🎈🎂🎉</div>
+            
+            <div class="signature">
+                Con amor y cariño,<br>
+                Para ti: Mi Nata hermosa💕 <br>
+                Cris...!
+            </div>
+        </div>
+    </div>
+
+    <div class="music-controls" id="musicControl">
+        🎵
+    </div>
+
+    <audio id="birthdayMusic" loop preload="auto">
+        <source src="https://www.dropbox.com/scl/fi/fv1etrzc9v99bcv28a0s5/Melendi-Tu-jard-n-con-enanitos-audio-mp3cut.net.mp3?rlkey=x4ryzp4xtiiec3bhl1nrg3lfq&st=dg10f95j&dl=1" type="audio/mpeg">
+    </audio>
+
+    <div id="startOverlay">
+        <div class="overlay-content">
+            <div class="overlay-heart">💝</div>
+            <h2>¡Toca para abrir tu regalo!</h2>
+            <div class="overlay-gift">🎁</div>
+        </div>
+    </div>
+
+    <script>
+        const flowers = ['🌹', '🌷', '🌻'];
+        const musicNotes = ['🎵', '🎶', '🎼'];
+        let musicPlaying = false;
+        const audio = document.getElementById('birthdayMusic');
+        const musicControl = document.getElementById('musicControl');
+        const overlay = document.getElementById('startOverlay');
+
+        // Función para iniciar la música
+        function startMusic() {
+            audio.play().then(() => {
+                musicPlaying = true;
+                musicControl.classList.add('playing');
+                musicControl.innerHTML = '🎶';
+                overlay.style.display = 'none';
+            }).catch(e => {
+                console.log('Error al reproducir:', e);
+                overlay.style.display = 'none';
+            });
+        }
+
+        // Evento para el overlay (funciona en móvil)
+        overlay.addEventListener('click', startMusic);
+        overlay.addEventListener('touchstart', function(e) {
+            e.preventDefault();
+            startMusic();
+        });
+
+        // Función para reproducir/pausar música
+        musicControl.addEventListener('click', function() {
+            if (musicPlaying) {
+                audio.pause();
+                musicControl.classList.remove('playing');
+                musicControl.innerHTML = '🎵';
+                musicPlaying = false;
+            } else {
+                audio.play().catch(e => console.log('Error al reproducir:', e));
+                musicControl.classList.add('playing');
+                musicControl.innerHTML = '🎶';
+                musicPlaying = true;
+            }
+        });
+
+        // Crear corazones flotantes
+        function createFloatingHeart() {
+            const heart = document.createElement('div');
+            heart.className = 'floating-heart';
+            heart.innerHTML = '💖';
+            heart.style.left = Math.random() * 100 + '%';
+            heart.style.animationDelay = Math.random() * 5 + 's';
+            document.body.appendChild(heart);
+            
+            setTimeout(() => heart.remove(), 6000);
+        }
+
+        // Crear flores flotantes
+        function createFloatingFlower() {
+            const flower = document.createElement('div');
+            flower.className = 'floating-flower';
+            flower.innerHTML = flowers[Math.floor(Math.random() * flowers.length)];
+            flower.style.left = Math.random() * 100 + '%';
+            flower.style.animationDelay = Math.random() * 3 + 's';
+            flower.style.animationDuration = (6 + Math.random() * 3) + 's';
+            document.body.appendChild(flower);
+            
+            setTimeout(() => flower.remove(), 9000);
+        }
+
+        // Crear notas musicales
+        function createMusicNote() {
+            const note = document.createElement('div');
+            note.className = 'music-note';
+            note.innerHTML = musicNotes[Math.floor(Math.random() * musicNotes.length)];
+            note.style.left = Math.random() * 100 + '%';
+            note.style.animationDelay = Math.random() * 2 + 's';
+            document.body.appendChild(note);
+            
+            setTimeout(() => note.remove(), 5000);
+        }
+
+        // Crear chispas
+        function createSparkle() {
+            const sparkle = document.createElement('div');
+            sparkle.className = 'sparkle';
+            sparkle.style.left = Math.random() * 100 + '%';
+            sparkle.style.top = Math.random() * 100 + '%';
+            sparkle.style.animationDelay = Math.random() * 2 + 's';
+            document.body.appendChild(sparkle);
+            
+            setTimeout(() => sparkle.remove(), 3000);
+        }
+
+        // Generar animaciones periódicamente
+        setInterval(createFloatingHeart, 1000);
+        setInterval(createFloatingFlower, 600);
+        setInterval(createMusicNote, 800);
+        setInterval(createSparkle, 400);
+    </script>
+</body>
+</html>
